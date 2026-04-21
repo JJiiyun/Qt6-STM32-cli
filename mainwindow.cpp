@@ -8,6 +8,11 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    ui->portCombo->addItem("ttyACM0");
+    ui->portCombo->addItem("ttyACM1");
+    ui->baudCombo->addItem("9600");
+    ui->baudCombo->addItem("115200");
 }
 
 MainWindow::~MainWindow()
@@ -18,20 +23,31 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_connectButton_clicked()
 {
-    QString portName = "/dev/ttyACM0";
-    QString baudRate = "9600";
+    QString selectedPort = ui->portCombo->currentText();
+    QString selectedBaudRate = ui->baudCombo->currentText();
+
+    QString portName = ui->portCombo->currentText();
+    int baud = ui->baudCombo->currentText().toInt();
 
     serial = new QSerialPort(this);
 
     serial->setPortName(portName);
-    serial->setBaudRate(QSerialPort::Baud9600);
-    serial->setDataBits(QSerialPort::Data8);
     serial->setParity(QSerialPort::NoParity);
     serial->setStopBits(QSerialPort::OneStop);
     serial->setFlowControl(QSerialPort::NoFlowControl);
 
+    if (selectedBaudRate == "9600") {
+        serial->setBaudRate(QSerialPort::Baud9600);
+    } else if (selectedBaudRate == "115200") {
+        serial->setBaudRate(QSerialPort::Baud115200);
+    } else {
+        serial->setBaudRate(QSerialPort::Baud9600); // 기본값
+    }
+
+    qint64 pid = getSerialPortPID(portName);
+
     if (serial->open(QIODevice::ReadWrite)) {
-        ui->textBrowser->append("Connection: Port Opened");
+        ui->textBrowser->append("Connection: Port Opened (" + portName + ")");
         // success to connect.
     }
     else {
@@ -41,6 +57,7 @@ void MainWindow::on_connectButton_clicked()
 
     connect(serial, &QSerialPort::readyRead, this, &MainWindow::readData);
 }
+
 
 void MainWindow::readData() {
     // m_buffer create -> \r\n comes -> append(buffdata);
@@ -121,7 +138,7 @@ void MainWindow::on_ledBlinkButton_clicked()
 void MainWindow::on_monitorStartButton_clicked()
 {
     if (serial->isOpen()) {
-        QString str = "mon on\r\n";
+        QString str = "mon on 100\r\n";
         qint64 bytesWritten = serial->write(str.toUtf8());
         serial->flush();
 
@@ -142,6 +159,14 @@ void MainWindow::on_monitorStopButton_clicked()
         qint64 bytesWritten = serial->write(str.toUtf8());
         serial->flush();
 
+        str = "temp\r\n";
+        bytesWritten = serial->write(str.toUtf8());
+        serial->flush();
+
+        str = "led off\r\n";
+        bytesWritten = serial->write(str.toUtf8());
+        serial->flush();
+
         if (bytesWritten == -1) {
             ui->textBrowser->append("Failed to transmit");
         }
@@ -152,3 +177,16 @@ void MainWindow::on_monitorStopButton_clicked()
 
 }
 
+qint64 MainWindow::getSerialPortPID(QString portPath) {
+    QProcess process;
+    process.start("lsof", QStringList() << "-t" << portPath);
+    process.waitForFinished();
+
+    QString output = process.readAllStandardOutput().trimmed();
+
+    if(output.isEmpty()) {
+        return 0;
+    }
+
+    return output.toLongLong();
+}

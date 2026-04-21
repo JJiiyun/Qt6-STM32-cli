@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include <QSerialPort>
+#include <QProcess>
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -25,6 +27,7 @@ private slots:
     void on_monitorStartButton_clicked();
 
     void on_monitorStopButton_clicked();
+    qint64 getSerialPortPID(QString portPath);
 
 private:
     Ui::MainWindow *ui;

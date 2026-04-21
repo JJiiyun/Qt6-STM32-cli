@@ -44,10 +44,10 @@
       </widget>
      </item>
      <item>
-      <widget class="QComboBox" name="comboBox"/>
+      <widget class="QComboBox" name="portCombo"/>
      </item>
      <item>
-      <widget class="QComboBox" name="comboBox2"/>
+      <widget class="QComboBox" name="baudCombo"/>
      </item>
      <item>
       <widget class="QPushButton" name="connectButton">
@@ -612,7 +612,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <property name="geometry">
      <rect>
       <x>400</x>
-      <y>0</y>
+      <y>-10</y>
       <width>61</width>
       <height>81</height>
      </rect>
