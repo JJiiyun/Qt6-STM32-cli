@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-c0d92fedbca49f56b937.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "hello-2",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "hello-2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hello-2-Debug-5391fadb6f6d2d8af847.json",
+					"name" : "hello-2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hello-2_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hello-2_autogen-Debug-510c2e82f583f7a7122e.json",
+					"name" : "hello-2_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hello-2_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hello-2_autogen_timestamp_deps-Debug-ba1984626635c3751785.json",
+					"name" : "hello-2_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/ubuntupi/qt-project/hello-2/build/Desktop-Debug",
+		"source" : "/home/ubuntupi/qt-project/hello-2"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}
